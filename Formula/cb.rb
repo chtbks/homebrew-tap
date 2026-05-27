@@ -1,8 +1,13 @@
 class Cb < Formula
   desc "Chatbooks API command-line client"
   homepage "https://github.com/chtbks/cb_cli"
-  url "https://github.com/chtbks/cb_cli/releases/download/v1.0.3/cb-macos-arm64",
-      using: :nounzip
+  url "https://api.github.com/repos/chtbks/cb_cli/releases/assets/431440752",
+      using:   :nounzip,
+      headers: [
+        "Accept: application/octet-stream",
+        "Authorization: Bearer #{ENV.fetch("HOMEBREW_GITHUB_API_TOKEN", "")}",
+        "X-GitHub-Api-Version: 2022-11-28",
+      ]
   version "1.0.3"
   sha256 "11b4d74aa8d1b8bfd6b8e9a535a852caf1e55a556556de2fff912dbe031fe673"
   license "MIT"
